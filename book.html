@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Book | Nixon the Barber</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+  <nav class="site-nav">
+    <a class="brand" href="index.html">Nixon the Barber</a>
+    <div class="links">
+      <a href="index.html">Home</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="book.html" aria-current="page">Book</a>
+      <a href="visit.html">Visit</a>
+    </div>
+  </nav>
+
+  <main>
+  <section id="booking" class="booking-section" aria-labelledby="booking-heading">
+    <h2 id="booking-heading" class="booking-title">Book Your Cut</h2>
+
+    <div class="booking-panel">
+      <div id="schedule" class="booking-hours">
+        <h3 class="booking-hours-title">Hours</h3>
+        <p class="booking-hours-text">Tuesday to Saturday, 9 AM to 7 PM. Pick a day and an open time below.</p>
+      </div>
+
+      <form id="booking-form" class="booking-form" novalidate>
+        <div class="booking-hp" aria-hidden="true">
+          <label for="booking-website">Website</label>
+          <input type="text" id="booking-website" name="website" tabindex="-1" autocomplete="off">
+        </div>
+
+        <div class="booking-grid">
+          <div class="booking-field">
+            <label for="booking-name">Your Name</label>
+            <input type="text" id="booking-name" name="name" required autocomplete="name" maxlength="80" placeholder="Your name">
+          </div>
+
+          <div class="booking-field">
+            <label for="booking-date">Day</label>
+            <input type="date" id="booking-date" name="date" required>
+          </div>
+
+          <fieldset class="booking-field booking-field--full booking-times">
+            <legend>Time</legend>
+            <p id="booking-slots-note" class="booking-slots-note">Pick a day to see open times.</p>
+            <div id="booking-slots" class="booking-slots"></div>
+          </fieldset>
+
+          <div class="booking-field booking-field--full booking-actions">
+            <button type="submit" id="booking-submit" class="booking-submit">Book Appointment</button>
+          </div>
+        </div>
+
+        <p id="booking-status" class="booking-status" role="status" aria-live="polite" hidden></p>
+      </form>
+    </div>
+  </section>
+  </main>
+
+  <footer>
+    &copy; 2025 Nixon the Barber. All rights reserved.
+  </footer>
+  <script src="js/booking.js"></script>
+</body>
+</html>
