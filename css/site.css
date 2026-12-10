@@ -262,3 +262,5 @@ footer {
 @media (max-width: 600px) {
   .site-nav .links a.nav-book { margin-left: 0.15rem; }
 }
+.cta-buttons a.btn-outline { background: transparent; color: var(--accent); border: 1px solid var(--accent); }
+.cta-buttons a.btn-outline:hover { background: rgba(212, 175, 55, 0.12); box-shadow: 0 0 10px rgba(212, 175, 55, 0.5); }
