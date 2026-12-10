@@ -191,6 +191,15 @@
     .booking-submit { background-color: #00bfff; color: #000; font-family: 'Poppins', sans-serif; font-weight: 500; font-size: 1rem; border: none; border-radius: 5px; padding: 0.75rem 1.5rem; cursor: pointer; width: 100%; max-width: 280px; transition: transform 0.2s ease, box-shadow 0.2s ease; }
     .booking-submit:hover:not(:disabled) { transform: scale(1.05); box-shadow: 0 0 16px rgba(0, 191, 255, 0.65); }
     .booking-submit:disabled { opacity: 0.65; cursor: not-allowed; }
+    .booking-times { border: 0; padding: 0; margin: 0; min-width: 0; }
+    .booking-times legend { font-family: 'Poppins', sans-serif; font-weight: 500; font-size: 0.9rem; color: #ddd; margin-bottom: 0.4rem; padding: 0; }
+    .booking-slots-note { margin: 0 0 0.5rem; font-size: 0.9rem; color: #aaa; }
+    .booking-slots { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 0.5rem; }
+    .booking-slot input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+    .booking-slot span { display: block; text-align: center; padding: 0.55rem 0.25rem; border: 1px solid rgba(0, 255, 255, 0.45); border-radius: 6px; background: rgba(11, 15, 23, 0.85); color: #fff; font-size: 0.9rem; cursor: pointer; transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease; }
+    .booking-slot input:focus-visible + span { box-shadow: 0 0 8px rgba(0, 255, 255, 0.6); }
+    .booking-slot input:checked + span { background: #00bfff; border-color: #00bfff; color: #000; font-weight: 500; }
+    .booking-slot.is-taken span { border-color: rgba(255, 255, 255, 0.12); color: #666; text-decoration: line-through; cursor: not-allowed; background: rgba(11, 15, 23, 0.5); }
     .booking-status { margin: 1.25rem 0 0; text-align: center; font-size: 0.95rem; font-weight: 500; }
     .booking-status.is-success { color: #00ffff; }
     .booking-status.is-error { color: #ff6b6b; }
@@ -236,7 +245,7 @@
     <div class="booking-panel">
       <div id="schedule" class="booking-hours">
         <h3 class="booking-hours-title">Hours</h3>
-        <p class="booking-hours-text">Tuesday to Saturday, 9 AM to 7 PM</p>
+        <p class="booking-hours-text">Tuesday to Saturday, 9 AM to 7 PM. Pick a day and an open time below.</p>
       </div>
 
       <form id="booking-form" class="booking-form" novalidate>
@@ -247,73 +256,23 @@
 
         <div class="booking-grid">
           <div class="booking-field">
-            <label for="booking-name">Full Name <span aria-hidden="true">*</span></label>
-            <input type="text" id="booking-name" name="name" required autocomplete="name" placeholder="Your full name">
+            <label for="booking-name">Your Name</label>
+            <input type="text" id="booking-name" name="name" required autocomplete="name" maxlength="80" placeholder="Your name">
           </div>
 
           <div class="booking-field">
-            <label for="booking-phone">Phone Number <span aria-hidden="true">*</span></label>
-            <input type="tel" id="booking-phone" name="phone" required autocomplete="tel" placeholder="(555) 123-4567">
-          </div>
-
-          <div class="booking-field">
-            <label for="booking-email">Email (Optional)</label>
-            <input type="email" id="booking-email" name="email" autocomplete="email" placeholder="you@example.com">
-          </div>
-
-          <div class="booking-field">
-            <label for="booking-service">Service <span aria-hidden="true">*</span></label>
-            <select id="booking-service" name="service" required>
-              <option value="" disabled selected>Select a service</option>
-              <option value="Haircut">Haircut</option>
-              <option value="Kids cut">Kids cut</option>
-              <option value="Fade">Fade</option>
-              <option value="Line-up">Line-up</option>
-              <option value="Beard trim">Beard trim</option>
-              <option value="Shave">Shave</option>
-              <option value="Other">Other</option>
-            </select>
-          </div>
-
-          <div class="booking-field">
-            <label for="booking-date">Preferred Date <span aria-hidden="true">*</span></label>
+            <label for="booking-date">Day</label>
             <input type="date" id="booking-date" name="date" required>
           </div>
 
-          <div class="booking-field">
-            <label for="booking-time">Preferred Time <span aria-hidden="true">*</span></label>
-            <select id="booking-time" name="time" required>
-              <option value="" disabled selected>Select a time</option>
-              <option value="9:00 AM">9:00 AM</option>
-              <option value="9:30 AM">9:30 AM</option>
-              <option value="10:00 AM">10:00 AM</option>
-              <option value="10:30 AM">10:30 AM</option>
-              <option value="11:00 AM">11:00 AM</option>
-              <option value="11:30 AM">11:30 AM</option>
-              <option value="12:00 PM">12:00 PM</option>
-              <option value="12:30 PM">12:30 PM</option>
-              <option value="1:00 PM">1:00 PM</option>
-              <option value="1:30 PM">1:30 PM</option>
-              <option value="2:00 PM">2:00 PM</option>
-              <option value="2:30 PM">2:30 PM</option>
-              <option value="3:00 PM">3:00 PM</option>
-              <option value="3:30 PM">3:30 PM</option>
-              <option value="4:00 PM">4:00 PM</option>
-              <option value="4:30 PM">4:30 PM</option>
-              <option value="5:00 PM">5:00 PM</option>
-              <option value="5:30 PM">5:30 PM</option>
-              <option value="6:00 PM">6:00 PM</option>
-              <option value="6:30 PM">6:30 PM</option>
-            </select>
-          </div>
-
-          <div class="booking-field booking-field--full">
-            <label for="booking-notes">Notes (Optional)</label>
-            <textarea id="booking-notes" name="notes" rows="3" placeholder="Any style preferences or details..."></textarea>
-          </div>
+          <fieldset class="booking-field booking-field--full booking-times">
+            <legend>Time</legend>
+            <p id="booking-slots-note" class="booking-slots-note">Pick a day to see open times.</p>
+            <div id="booking-slots" class="booking-slots"></div>
+          </fieldset>
 
           <div class="booking-field booking-field--full booking-actions">
-            <button type="submit" id="booking-submit" class="booking-submit">Request Appointment</button>
+            <button type="submit" id="booking-submit" class="booking-submit">Book Appointment</button>
           </div>
         </div>
 
@@ -335,24 +294,35 @@
   <script>
     // Paste the Apps Script web app link (ends in /exec) between the quotes.
     const BOOKING_ENDPOINT = '';
+    // Days the shop is open (0 = Sunday ... 6 = Saturday) and the bookable times.
+    const OPEN_DAYS = [2, 3, 4, 5, 6];
+    const FIRST_SLOT = '09:00';
+    const LAST_SLOT = '18:30';
+    const SLOT_MINUTES = 30;
 
     (function () {
       const form = document.getElementById('booking-form');
       const dateInput = document.getElementById('booking-date');
+      const slotsEl = document.getElementById('booking-slots');
+      const slotsNote = document.getElementById('booking-slots-note');
       const submitBtn = document.getElementById('booking-submit');
       const statusEl = document.getElementById('booking-status');
+      if (!form || !dateInput || !slotsEl || !submitBtn || !statusEl) return;
 
-      if (!form || !dateInput || !submitBtn || !statusEl) return;
+      const toMin = t => { const [h, m] = t.split(':').map(Number); return h * 60 + m; };
+      const label = min => {
+        const h = Math.floor(min / 60), m = min % 60;
+        return `${h % 12 || 12}:${String(m).padStart(2, '0')} ${h < 12 ? 'AM' : 'PM'}`;
+      };
+      const SLOTS = [];
+      for (let t = toMin(FIRST_SLOT); t <= toMin(LAST_SLOT); t += SLOT_MINUTES) SLOTS.push({ min: t, text: label(t) });
 
-      function setMinDate() {
-        const now = new Date();
-        const yyyy = now.getFullYear();
-        const mm = String(now.getMonth() + 1).padStart(2, '0');
-        const dd = String(now.getDate()).padStart(2, '0');
-        dateInput.min = `${yyyy}-${mm}-${dd}`;
-      }
+      const pad = n => String(n).padStart(2, '0');
+      const todayStr = () => { const d = new Date(); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; };
+      const parseDay = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
+      const prettyDay = s => parseDay(s).toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
 
-      setMinDate();
+      dateInput.min = todayStr();
 
       function showStatus(message, type) {
         statusEl.textContent = message;
@@ -360,46 +330,102 @@
         statusEl.hidden = false;
       }
 
+      async function fetchBooked(day) {
+        if (!BOOKING_ENDPOINT) return [];
+        const res = await fetch(`${BOOKING_ENDPOINT}?date=${encodeURIComponent(day)}`);
+        const data = await res.json();
+        if (!data.ok) throw new Error(data.error || 'lookup failed');
+        return data.booked || [];
+      }
+
+      let loadToken = 0;
+      async function renderSlots() {
+        const day = dateInput.value;
+        slotsEl.innerHTML = '';
+        if (!day) { slotsNote.textContent = 'Pick a day to see open times.'; return; }
+        if (day < todayStr()) { slotsNote.textContent = 'Please pick today or a later day.'; return; }
+        if (!OPEN_DAYS.includes(parseDay(day).getDay())) { slotsNote.textContent = 'The shop is closed that day. Please pick another day.'; return; }
+
+        const token = ++loadToken;
+        slotsNote.textContent = 'Checking open times...';
+        let booked;
+        try {
+          booked = await fetchBooked(day);
+        } catch (err) {
+          if (token === loadToken) slotsNote.textContent = "Couldn't load times. Please try again or call the shop.";
+          return;
+        }
+        if (token !== loadToken) return;
+
+        const now = new Date();
+        const nowMin = day === todayStr() ? now.getHours() * 60 + now.getMinutes() : -1;
+        let open = 0;
+        SLOTS.forEach(slot => {
+          const taken = booked.includes(slot.text) || slot.min <= nowMin;
+          const wrap = document.createElement('label');
+          wrap.className = 'booking-slot' + (taken ? ' is-taken' : '');
+          const input = document.createElement('input');
+          input.type = 'radio';
+          input.name = 'time';
+          input.value = slot.text;
+          input.required = true;
+          input.disabled = taken;
+          const span = document.createElement('span');
+          span.textContent = slot.text;
+          if (taken) wrap.title = 'Already booked';
+          wrap.append(input, span);
+          slotsEl.append(wrap);
+          if (!taken) open++;
+        });
+        slotsNote.textContent = open ? 'Crossed-out times are already booked.' : 'No open times left that day. Please pick another day.';
+      }
+
+      dateInput.addEventListener('change', () => { statusEl.hidden = true; renderSlots(); });
+
       form.addEventListener('submit', async function (event) {
         event.preventDefault();
         statusEl.hidden = true;
 
-        if (!form.checkValidity()) {
-          form.reportValidity();
+        const name = form.elements.name.value.trim();
+        const day = dateInput.value;
+        const picked = form.querySelector('input[name="time"]:checked');
+        if (!name) { form.elements.name.focus(); showStatus('Please enter your name.', 'error'); return; }
+        if (!day) { dateInput.focus(); showStatus('Please pick a day.', 'error'); return; }
+        if (!picked) { showStatus('Please pick a time.', 'error'); return; }
+
+        if (form.elements.website && form.elements.website.value.trim()) {
+          showStatus('Thanks! You are booked.', 'success');
           return;
         }
-
-        const honeypot = form.elements.website ? form.elements.website.value.trim() : '';
-        if (honeypot) {
-          form.reset();
-          setMinDate();
-          showStatus('Thanks! Nixon will reach out to confirm your appointment.', 'success');
-          return;
-        }
-
         if (!BOOKING_ENDPOINT) {
-          showStatus('Something went wrong. Please call or text instead.', 'error');
+          showStatus('Online booking is not set up yet. Please call or text the shop.', 'error');
           return;
         }
 
         submitBtn.disabled = true;
-        submitBtn.textContent = 'Sending...';
-
+        submitBtn.textContent = 'Booking...';
         try {
-          await fetch(BOOKING_ENDPOINT, {
-            method: 'POST',
-            mode: 'no-cors',
-            body: new FormData(form)
-          });
-
-          form.reset();
-          setMinDate();
-          showStatus('Thanks! Nixon will reach out to confirm your appointment.', 'success');
+          const body = new URLSearchParams({ name, date: day, time: picked.value, website: '' });
+          const res = await fetch(BOOKING_ENDPOINT, { method: 'POST', body });
+          const data = await res.json();
+          if (data.ok) {
+            const when = `${prettyDay(day)} at ${picked.value}`;
+            form.reset();
+            dateInput.min = todayStr();
+            slotsEl.innerHTML = '';
+            slotsNote.textContent = 'Pick a day to see open times.';
+            showStatus(`You're booked, ${name}! See you ${when}.`, 'success');
+          } else if (data.error === 'taken') {
+            showStatus('Sorry, someone just booked that time. Please pick another.', 'error');
+            renderSlots();
+          } else {
+            showStatus('Something went wrong. Please call or text the shop.', 'error');
+          }
         } catch (err) {
-          showStatus('Something went wrong. Please call or text instead.', 'error');
+          showStatus('Something went wrong. Please call or text the shop.', 'error');
         } finally {
           submitBtn.disabled = false;
-          submitBtn.textContent = 'Request Appointment';
+          submitBtn.textContent = 'Book Appointment';
         }
       });
     })();
