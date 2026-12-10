@@ -233,3 +233,32 @@ footer {
 .booking-status { margin: 1.25rem 0 0; text-align: center; font-size: 0.95rem; font-weight: 500; }
 .booking-status.is-success { color: #00ffff; }
 .booking-status.is-error { color: #ff6b6b; }
+
+/* Book Now buttons */
+.site-nav .links a.nav-book {
+  background: var(--button);
+  color: #000;
+  border-color: var(--button);
+  margin-left: 0.4rem;
+  box-shadow: 0 0 10px rgba(0, 191, 255, 0.45);
+}
+.site-nav .links a.nav-book:hover { color: #000; background: var(--accent); border-color: var(--accent); }
+.site-nav .links a.nav-book[aria-current="page"] { background: var(--accent); border-color: var(--accent); }
+.page-cta { margin-top: 2.5rem; text-align: center; }
+.page-cta p { color: #ddd; font-size: 1.1rem; margin-bottom: 0.9rem; }
+.info-card .page-cta { margin-top: 1.75rem; }
+.btn-book {
+  display: inline-block;
+  background: var(--button);
+  color: #000;
+  font-weight: 500;
+  font-size: 1.05rem;
+  padding: 0.8rem 2.2rem;
+  border-radius: 5px;
+  text-decoration: none;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.btn-book:hover { transform: scale(1.05); box-shadow: 0 0 10px var(--button), 0 0 20px #00bfff88; }
+@media (max-width: 600px) {
+  .site-nav .links a.nav-book { margin-left: 0.15rem; }
+}
