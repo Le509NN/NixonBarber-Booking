@@ -1,8 +1,8 @@
 :root {
-  --accent: #00ffff;
-  --button: #00bfff;
-  --dark: #0b0f17;
-  --panel: rgba(0, 0, 0, 0.6);
+  --accent: #d4af37;
+  --button: #f0c04a;
+  --dark: #0a0a0a;
+  --panel: rgba(0, 0, 0, 0.72);
 }
 * { margin: 0; padding: 0; box-sizing: border-box; }
 html { scroll-behavior: smooth; }
@@ -20,7 +20,7 @@ body::before {
   position: fixed;
   inset: -40px;
   background: url('../images/backgroundbarber.jpeg') no-repeat center center / cover;
-  filter: blur(10px);
+  filter: blur(10px) grayscale(1) brightness(0.45);
   z-index: -1;
 }
 
@@ -40,7 +40,7 @@ main { flex: 1; display: flex; flex-direction: column; }
   padding: 0.85rem 2rem;
   background: rgba(0, 0, 0, 0.92);
   border-bottom: 1px solid var(--accent);
-  box-shadow: 0 2px 16px rgba(0, 255, 255, 0.15);
+  box-shadow: 0 2px 16px rgba(212, 175, 55, 0.15);
 }
 .site-nav .brand {
   font-family: 'Playfair Display', serif;
@@ -60,8 +60,8 @@ main { flex: 1; display: flex; flex-direction: column; }
   border: 1px solid transparent;
   transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
-.site-nav .links a:hover { color: var(--accent); border-color: rgba(0, 255, 255, 0.5); }
-.site-nav .links a[aria-current="page"] { color: #000; background: var(--accent); }
+.site-nav .links a:hover { color: var(--accent); border-color: rgba(212, 175, 55, 0.5); }
+.site-nav .links a[aria-current="page"] { color: var(--accent); border-color: var(--accent); }
 
 header {
   display: flex;
@@ -97,7 +97,7 @@ header h1 {
 }
 .cta-buttons a:hover {
   transform: scale(1.05);
-  box-shadow: 0 0 10px var(--button), 0 0 20px #00bfff88;
+  box-shadow: 0 0 10px var(--button), 0 0 20px #f0c04a88;
 }
 
 .intro {
@@ -146,12 +146,12 @@ header h1 {
   display: block;
   border: 2px solid var(--accent);
   border-radius: 10px;
-  box-shadow: 0 0 4px #00ffff44, 0 0 8px #00ffff22;
+  box-shadow: 0 0 4px #d4af3744, 0 0 8px #d4af3722;
   transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 .gallery-grid img:hover {
   transform: scale(1.03);
-  box-shadow: 0 0 10px var(--accent), 0 0 20px #00ffff88;
+  box-shadow: 0 0 10px var(--accent), 0 0 20px #d4af3788;
 }
 
 .info-section {
@@ -176,7 +176,7 @@ header h1 {
 .info-section .address { color: #ddd; font-size: 1.1rem; }
 .info-section .contact { color: #aaa; font-size: 0.95rem; margin-top: 0.5rem; }
 .info-section .directions { margin-top: 1rem; }
-.info-section .directions a { color: gold; text-decoration: underline; }
+.info-section .directions a { color: var(--accent); text-decoration: underline; }
 
 footer {
   background: #000;
@@ -199,9 +199,9 @@ footer {
 /* Booking form */
 .booking-section { padding: 4rem 1rem; max-width: 760px; margin: 0 auto; box-sizing: border-box; font-family: 'Poppins', sans-serif; font-weight: 300; color: #fff; }
 .booking-title { font-family: 'Playfair Display', serif; font-weight: 600; font-size: 2rem; color: #fff; text-align: center; margin: 0 0 2rem; }
-.booking-title::after { content: ''; display: block; width: 60px; height: 2px; background-color: #00ffff; margin: 0.75rem auto 0; box-shadow: 0 0 8px rgba(0, 255, 255, 0.6); }
-.booking-panel { background: rgba(0, 0, 0, 0.58); border: 1px solid #00ffff; border-radius: 12px; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); padding: 1.5rem; box-shadow: 0 0 18px rgba(0, 255, 255, 0.15); box-sizing: border-box; position: relative; }
-.booking-hours { text-align: center; margin-bottom: 1.5rem; padding-bottom: 1.25rem; border-bottom: 1px solid rgba(0, 255, 255, 0.3); }
+.booking-title::after { content: ''; display: block; width: 60px; height: 2px; background-color: #d4af37; margin: 0.75rem auto 0; box-shadow: 0 0 8px rgba(212, 175, 55, 0.6); }
+.booking-panel { background: rgba(0, 0, 0, 0.58); border: 1px solid #d4af37; border-radius: 12px; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); padding: 1.5rem; box-shadow: 0 0 18px rgba(212, 175, 55, 0.15); box-sizing: border-box; position: relative; }
+.booking-hours { text-align: center; margin-bottom: 1.5rem; padding-bottom: 1.25rem; border-bottom: 1px solid rgba(212, 175, 55, 0.3); }
 .booking-hours-title { font-family: 'Playfair Display', serif; font-weight: 600; font-size: 1.25rem; color: #fff; margin: 0 0 0.35rem; }
 .booking-hours-text { margin: 0; font-size: 0.95rem; color: #ddd; }
 .booking-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; opacity: 0; pointer-events: none; }
@@ -212,26 +212,26 @@ footer {
   .booking-field--full { grid-column: 1 / -1; }
 }
 .booking-field label { display: block; font-family: 'Poppins', sans-serif; font-weight: 500; font-size: 0.9rem; color: #ddd; margin-bottom: 0.4rem; }
-.booking-field input, .booking-field select, .booking-field textarea { width: 100%; box-sizing: border-box; font-family: 'Poppins', sans-serif; font-weight: 300; font-size: 0.95rem; color: #fff; background: rgba(11, 15, 23, 0.85); border: 1px solid rgba(0, 255, 255, 0.45); border-radius: 6px; padding: 0.65rem 0.75rem; outline: none; transition: border-color 0.2s ease, box-shadow 0.2s ease; }
-.booking-field select option { background: #0b0f17; color: #fff; }
+.booking-field input, .booking-field select, .booking-field textarea { width: 100%; box-sizing: border-box; font-family: 'Poppins', sans-serif; font-weight: 300; font-size: 0.95rem; color: #fff; background: rgba(14, 14, 14, 0.85); border: 1px solid rgba(212, 175, 55, 0.45); border-radius: 6px; padding: 0.65rem 0.75rem; outline: none; transition: border-color 0.2s ease, box-shadow 0.2s ease; }
+.booking-field select option { background: #0a0a0a; color: #fff; }
 .booking-field input::placeholder, .booking-field textarea::placeholder { color: #aaa; }
 .booking-field input[type="date"] { color-scheme: dark; }
-.booking-field input:focus, .booking-field select:focus, .booking-field textarea:focus { border-color: #00ffff; box-shadow: 0 0 8px rgba(0, 255, 255, 0.35); }
+.booking-field input:focus, .booking-field select:focus, .booking-field textarea:focus { border-color: #d4af37; box-shadow: 0 0 8px rgba(212, 175, 55, 0.35); }
 .booking-actions { text-align: center; margin-top: 0.25rem; }
-.booking-submit { background-color: #00bfff; color: #000; font-family: 'Poppins', sans-serif; font-weight: 500; font-size: 1rem; border: none; border-radius: 5px; padding: 0.75rem 1.5rem; cursor: pointer; width: 100%; max-width: 280px; transition: transform 0.2s ease, box-shadow 0.2s ease; }
-.booking-submit:hover:not(:disabled) { transform: scale(1.05); box-shadow: 0 0 16px rgba(0, 191, 255, 0.65); }
+.booking-submit { background-color: #f0c04a; color: #000; font-family: 'Poppins', sans-serif; font-weight: 500; font-size: 1rem; border: none; border-radius: 5px; padding: 0.75rem 1.5rem; cursor: pointer; width: 100%; max-width: 280px; transition: transform 0.2s ease, box-shadow 0.2s ease; }
+.booking-submit:hover:not(:disabled) { transform: scale(1.05); box-shadow: 0 0 16px rgba(240, 192, 74, 0.65); }
 .booking-submit:disabled { opacity: 0.65; cursor: not-allowed; }
 .booking-times { border: 0; padding: 0; margin: 0; min-width: 0; }
 .booking-times legend { font-family: 'Poppins', sans-serif; font-weight: 500; font-size: 0.9rem; color: #ddd; margin-bottom: 0.4rem; padding: 0; }
 .booking-slots-note { margin: 0 0 0.5rem; font-size: 0.9rem; color: #aaa; }
 .booking-slots { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 0.5rem; }
 .booking-slot input { position: absolute; opacity: 0; width: 1px; height: 1px; }
-.booking-slot span { display: block; text-align: center; padding: 0.55rem 0.25rem; border: 1px solid rgba(0, 255, 255, 0.45); border-radius: 6px; background: rgba(11, 15, 23, 0.85); color: #fff; font-size: 0.9rem; cursor: pointer; transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease; }
-.booking-slot input:focus-visible + span { box-shadow: 0 0 8px rgba(0, 255, 255, 0.6); }
-.booking-slot input:checked + span { background: #00bfff; border-color: #00bfff; color: #000; font-weight: 500; }
-.booking-slot.is-taken span { border-color: rgba(255, 255, 255, 0.12); color: #666; text-decoration: line-through; cursor: not-allowed; background: rgba(11, 15, 23, 0.5); }
+.booking-slot span { display: block; text-align: center; padding: 0.55rem 0.25rem; border: 1px solid rgba(212, 175, 55, 0.45); border-radius: 6px; background: rgba(14, 14, 14, 0.85); color: #fff; font-size: 0.9rem; cursor: pointer; transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease; }
+.booking-slot input:focus-visible + span { box-shadow: 0 0 8px rgba(212, 175, 55, 0.6); }
+.booking-slot input:checked + span { background: #f0c04a; border-color: #f0c04a; color: #000; font-weight: 500; }
+.booking-slot.is-taken span { border-color: rgba(255, 255, 255, 0.12); color: #666; text-decoration: line-through; cursor: not-allowed; background: rgba(14, 14, 14, 0.5); }
 .booking-status { margin: 1.25rem 0 0; text-align: center; font-size: 0.95rem; font-weight: 500; }
-.booking-status.is-success { color: #00ffff; }
+.booking-status.is-success { color: #d4af37; }
 .booking-status.is-error { color: #ff6b6b; }
 
 /* Book Now buttons */
@@ -240,10 +240,10 @@ footer {
   color: #000;
   border-color: var(--button);
   margin-left: 0.4rem;
-  box-shadow: 0 0 10px rgba(0, 191, 255, 0.45);
+  box-shadow: 0 0 10px rgba(240, 192, 74, 0.45);
 }
-.site-nav .links a.nav-book:hover { color: #000; background: var(--accent); border-color: var(--accent); }
-.site-nav .links a.nav-book[aria-current="page"] { background: var(--accent); border-color: var(--accent); }
+.site-nav .links a.nav-book:hover { color: #000; background: #ffd86b; border-color: #ffd86b; }
+.site-nav .links a.nav-book[aria-current="page"] { color: #000; background: #ffd86b; border-color: #ffd86b; }
 .page-cta { margin-top: 2.5rem; text-align: center; }
 .page-cta p { color: #ddd; font-size: 1.1rem; margin-bottom: 0.9rem; }
 .info-card .page-cta { margin-top: 1.75rem; }
@@ -258,7 +258,7 @@ footer {
   text-decoration: none;
   transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
-.btn-book:hover { transform: scale(1.05); box-shadow: 0 0 10px var(--button), 0 0 20px #00bfff88; }
+.btn-book:hover { transform: scale(1.05); box-shadow: 0 0 10px var(--button), 0 0 20px #f0c04a88; }
 @media (max-width: 600px) {
   .site-nav .links a.nav-book { margin-left: 0.15rem; }
 }
