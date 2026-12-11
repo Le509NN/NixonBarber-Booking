@@ -264,3 +264,5 @@ footer {
 }
 .cta-buttons a.btn-outline { background: transparent; color: var(--accent); border: 1px solid var(--accent); }
 .cta-buttons a.btn-outline:hover { background: rgba(212, 175, 55, 0.12); box-shadow: 0 0 10px rgba(212, 175, 55, 0.5); }
+.info-section .contact a { color: #fff; text-decoration: none; border-bottom: 1px solid var(--accent); }
+.info-section .contact a:hover { color: var(--accent); }
